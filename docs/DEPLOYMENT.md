@@ -24,7 +24,7 @@ Settings are read from `.env` (copy `.env.example`; **never commit `.env`**) and
 | `IGNORE_IPS` | _(empty)_ | Comma-separated IPs or CIDRs (IPv4/IPv6) whose events are never recorded |
 | `KEY_ENCRYPTION_SECRET` | none (**required**, 16+ characters) | Encrypts API keys at rest; see [API key encryption](#api-key-encryption). The app does not start without it |
 | `GEOIP_DB_PATH` | `/data/GeoLite2-Country.mmdb` | GeoIP country database (the `./data` folder is mounted at `/data`) |
-| `GEOIP_CITY_DB_PATH` | `/data/GeoLite2-City.mmdb` | Optional city database: enables the region and city reports. Falls back to the country database when absent |
+| `GEOIP_CITY_DB_PATH` | `/data/GeoLite2-City.mmdb` | Optional city database (DB-IP City Lite): enables the region and city reports. Falls back to the country database when absent |
 | `LOG_LEVEL` | `info` | `error`, `warn`, `info` or `debug`. At `info` only start-up messages, warnings and failures are logged; `debug` adds one line per request (shared-link tokens are masked) |
 
 ## Database and first start
@@ -69,21 +69,18 @@ echo "KEY_ENCRYPTION_SECRET=$(openssl rand -base64 32)" >> .env
 - Changing or losing the secret does not break authentication, but existing keys can no longer be revealed. Revoke and recreate them.
 - Keys created before 2.0.0 have no encrypted copy and cannot be revealed; recreate them if you need to copy them.
 
-## GeoIP country detection
+## GeoIP location detection
 
-Country detection is optional and needs a country database in MMDB format with the standard `country.iso_code` field. The app looks for it at `GEOIP_DB_PATH` and starts without it (countries stay empty).
+Location is optional, and what you record is up to you: without the city file only the country is kept, and without any file no location is kept. If you enable the city file, check what that means for your own privacy notice. The app reads MMDB files with the standard `country.iso_code`, `subdivisions` and `city` fields and starts without them (location stays empty).
 
-A keyless option is **DB-IP Lite** (free, CC BY 4.0, attribution required). Replace `YYYY-MM` with the current month:
+A free option is **DB-IP Lite** (CC BY 4.0, which asks for attribution) or a similar provider such as MaxMind GeoLite2 (free account and licence key). Which one you use is your decision, as is meeting its licence terms. `scripts/update-geoip.sh` downloads the free DB-IP country and city files; or put MMDB files of your choice in `./data`. Then restart:
 
 ```bash
-mkdir -p data
-curl -fsSL "https://download.db-ip.com/free/dbip-country-lite-YYYY-MM.mmdb.gz" | gunzip > data/GeoLite2-Country.mmdb
+scripts/update-geoip.sh
 docker compose restart app
 ```
 
-The file name is kept as `GeoLite2-Country.mmdb` so the default path works. MaxMind GeoLite2 files also work but require a free MaxMind account and licence key. Only visits recorded after installation get a country. Refresh the file monthly. If Docker created `./data` as root, `sudo chown $USER data` first.
-
-For the **region and city** reports also install a city database in MMDB format with the standard `subdivisions` and `city` fields (MaxMind GeoLite2-City or DB-IP City Lite) at `GEOIP_CITY_DB_PATH`. When present it is used for country as well.
+The files are saved as `data/GeoLite2-Country.mmdb` and `data/GeoLite2-City.mmdb` so the default paths work (`GEOIP_DB_PATH`, `GEOIP_CITY_DB_PATH`). MaxMind GeoLite2 files also work but need a free MaxMind account and licence key. The city file gives country, region and city; the country file is the fallback. The city file is large (DB-IP City Lite is about 125 MB on disk). Only visits recorded after installation get a location. Installing the city file is your choice: with it, region and city are stored with each visit (without it, only the country is), so mention that in your own privacy notice if it applies to you. The files are read at start, so refresh them monthly and restart. If Docker created `./data` as root, `sudo chown $USER data` first.
 
 ## Backup and restore
 

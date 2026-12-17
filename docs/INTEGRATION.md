@@ -134,6 +134,6 @@ Headless and automated browsers (`navigator.webdriver`, PhantomJS and similar) a
 | Symptom | Likely cause |
 |---|---|
 | No data appears | Domain in the snippet differs from the registered site; page served from localhost; CSP blocks the script or `connect-src`; an ad blocker blocks the script |
-| Visitors show but no countries | No GeoIP database installed; see [Deployment](DEPLOYMENT.md#geoip-country-detection). Only visits after installing it get a country |
+| Visitors show but no countries | No GeoIP database installed; see [Deployment](DEPLOYMENT.md#geoip-location-detection). Only visits after installing it get a country |
 | Visit counts look low | Bots, your own `analytics_ignore` devices and `IGNORE_IPS` addresses are excluded by design |
 | Browser console shows a CSP violation | Add the analytics host to `script-src` and `connect-src` (section 6) |

@@ -129,7 +129,8 @@ export async function lookupLocation(ip: string): Promise<Location> {
   try {
     if (cityReader) {
       const r = cityReader.get(ip)
-      return { country: r?.country?.iso_code ?? null, region: r?.subdivisions?.[0]?.names?.en ?? null, city: r?.city?.names?.en ?? null }
+      const country = r?.country?.iso_code ?? null
+      if (country) return { country, region: r?.subdivisions?.[0]?.names?.en ?? null, city: r?.city?.names?.en ?? null }
     }
   } catch {
     /* fall through to the country database */

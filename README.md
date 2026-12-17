@@ -1,6 +1,6 @@
 # Analytics
 
-**Version:** 3.4.0
+**Version:** 3.5.0
 
 Self-hosted, privacy-first web analytics. Cookieless, stores no personal data, runs entirely in Docker on top of PostgreSQL.
 
@@ -78,4 +78,4 @@ docker compose --profile test rm -sfv test test-db
 
 ## Licensing notes
 
-Country detection uses a GeoIP database that is **not** bundled. The default recommendation is [DB-IP Lite](https://db-ip.com/db/download/ip-to-country-lite), licensed CC BY 4.0, which requires attribution (for example a footer link reading "IP geolocation by DB-IP"). See [Deployment](docs/DEPLOYMENT.md#geoip-country-detection).
+Location detection uses GeoIP databases that are **not** bundled. A free option is [DB-IP Lite](https://db-ip.com/db/download/ip-to-city-lite) (or a similar provider such as MaxMind GeoLite2); the choice is yours, and so is meeting the licence terms (DB-IP Lite is CC BY 4.0 and asks for attribution). See [Deployment](docs/DEPLOYMENT.md#geoip-location-detection).
