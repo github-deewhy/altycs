@@ -1,3 +1,4 @@
+import { Wordmark } from './Wordmark'
 import { useEffect, useState, type ReactNode } from 'react'
 import { api } from './api'
 import './app.css'
@@ -45,7 +46,7 @@ export function AppShell({ email, path, go, logout, home, menu = [], help, extra
   const link = (to: string, body: ReactNode, current = path === to, role?: string) => (
     <a href={to} role={role} aria-current={current ? 'page' : undefined} onClick={(e) => { if (e.metaKey || e.ctrlKey) return; e.preventDefault(); go(to) }}>{body}</a>
   )
-  const brand = link(home, <><span className="x-mark" aria-hidden="true" /> Analytics</>, false)
+  const brand = link(home, <><span className="x-mark" aria-hidden="true" /><Wordmark /></>, false)
   return (
     <div className={open ? 'x x-open' : 'x'}>
       <header className="x-top">

@@ -7,7 +7,7 @@ const PLATFORMS: Platform[] = [
   { id: 'wordpress', name: 'WordPress', plugin: true, steps: [
     'Download the plugin below.',
     'In WordPress open Plugins → Add New → Upload Plugin, choose the zip and activate it.',
-    'Open Settings → Cookieless Analytics. The server address is filled in; check the domain matches your site here.',
+    'Open Settings → altycs. The server address is filled in; check the domain matches your site here.',
   ], note: 'Prefer not to install a plugin? Paste the script into your theme\'s header, or use a "header and footer scripts" plugin. Logged-in administrators are not counted by default.' },
   { id: 'shopify', name: 'Shopify', steps: [
     'Online Store → Themes → ⋯ → Edit code.',

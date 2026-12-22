@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name:       Cookieless Analytics
+ * Plugin Name:       altycs
  * Description:       Adds the tracking snippet of your self-hosted, cookieless analytics server to your site. No cookies, no personal data.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 5.0
  * Requires PHP:      7.2
  * License:           GPL-2.0-or-later
@@ -111,7 +111,7 @@ add_action(
 add_action(
 	'admin_menu',
 	function () {
-		add_options_page( 'Cookieless Analytics', 'Cookieless Analytics', 'manage_options', 'cookieless-analytics', 'cookieless_analytics_page' );
+		add_options_page( 'altycs', 'altycs', 'manage_options', 'cookieless-analytics', 'cookieless_analytics_page' );
 	}
 );
 
@@ -131,7 +131,7 @@ function cookieless_analytics_page() {
 	$n = COOKIELESS_ANALYTICS_OPTION;
 	?>
 	<div class="wrap">
-		<h1>Cookieless Analytics</h1>
+		<h1>altycs</h1>
 		<?php if ( '' === $o['server_url'] ) : ?>
 			<div class="notice notice-warning"><p>Enter the address of your analytics server below. Nothing is tracked until you do.</p></div>
 		<?php endif; ?>

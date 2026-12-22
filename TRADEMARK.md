@@ -1,6 +1,6 @@
 # Trademark policy
 
-The AGPL-3.0 licence covers the code, not the project name, logo or branding.
+The AGPL-3.0 licence covers the code, not the project name "altycs", its logo or branding.
 
 You may: self-host it, fork the code, and say truthfully that your product
 is "based on" or "compatible with" this project.

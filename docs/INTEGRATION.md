@@ -16,7 +16,7 @@ Open the site, then **Settings → Tracking snippet → Copy**. Paste it into th
 
 The same one-line script works everywhere you can add code to the `<head>`. In the dashboard the site's **Settings → Tracking snippet** has a platform picker with these steps and the WordPress plugin download.
 
-- **WordPress**: download the plugin from `/api/integrations/wordpress.zip` on your server (the server address is pre-filled), upload it under Plugins → Add New → Upload Plugin, activate it and check Settings → Cookieless Analytics. Logged-in administrators are not counted by default; optimisation plugins cannot delay or combine the script. Without the plugin, paste the snippet into the theme header.
+- **WordPress**: download the plugin from `/api/integrations/wordpress.zip` on your server (the server address is pre-filled), upload it under Plugins → Add New → Upload Plugin, activate it and check Settings → altycs. Logged-in administrators are not counted by default; optimisation plugins cannot delay or combine the script. Without the plugin, paste the snippet into the theme header.
 - **Shopify**: Online Store → Themes → Edit code → `layout/theme.liquid`, paste before `</head>`. Checkout pages are controlled by Shopify and are not covered.
 - **Wix**: Settings → Custom code → add the snippet to Head on all pages (may need a Premium plan with a domain).
 - **Squarespace**: Settings → Advanced → Code injection → Header (only on plans that include it).

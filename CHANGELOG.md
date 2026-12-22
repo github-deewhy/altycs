@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.6.0] - 2026-12-22
+### Changed
+- The project is now called **altycs**, with a new logo and lettering in the dashboard, docs and WordPress plugin (1.0.1). Tracking snippets, class names, API paths and stored data are unchanged.
+
 ## [3.5.0] - 2026-12-17
 ### Added
 - Region and city from the DB-IP City Lite database (CC BY 4.0), also used for a more accurate country. `scripts/update-geoip.sh` downloads and refreshes the country and city files; restart the app afterwards.

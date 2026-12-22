@@ -1,6 +1,8 @@
-# Analytics
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/altycs-logo-dark.svg"><img src="assets/altycs-logo.svg" width="308" alt="altycs"></picture></p>
 
-**Version:** 3.5.0
+# altycs
+
+**Version:** 3.6.0
 
 Self-hosted, privacy-first web analytics. Cookieless, stores no personal data, runs entirely in Docker on top of PostgreSQL.
 
