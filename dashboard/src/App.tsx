@@ -51,8 +51,8 @@ export default function App() {
   return <AppShell email={user.email} path={url.pathname} go={go} logout={logout} home="/" help={HELP}>{content}</AppShell>
 }
 
-const DOCS = 'https://github.com/github-deewhy/analytics/tree/main/docs'
-const HELP = [{ href: DOCS, label: 'Documentation' }, { href: 'https://github.com/github-deewhy/analytics/issues', label: 'Report a problem' }]
+const DOCS = 'https://github.com/github-deewhy/altycs/tree/main/docs'
+const HELP = [{ href: DOCS, label: 'Documentation' }, { href: 'https://github.com/github-deewhy/altycs/issues', label: 'Report a problem' }]
 
 function Auth({ onDone }: { onDone: (u: User) => void }) {
   const [status, setStatus] = useState<{ has_users: boolean; registration_open: boolean } | null>(null)

@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.6.1] - 2026-12-22
+### Changed
+- Links to the source code and documentation point to the renamed GitHub repository, `github-deewhy/altycs`.
+
 ## [3.6.0] - 2026-12-22
 ### Changed
 - The project is now called **altycs**, with a new logo and lettering in the dashboard, docs and WordPress plugin (1.0.1). Tracking snippets, class names, API paths and stored data are unchanged.

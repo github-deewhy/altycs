@@ -2,7 +2,7 @@
 
 # altycs
 
-**Version:** 3.6.0
+**Version:** 3.6.1
 
 Self-hosted, privacy-first web analytics. Cookieless, stores no personal data, runs entirely in Docker on top of PostgreSQL.
 
